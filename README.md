@@ -1,52 +1,78 @@
-# Hotel Reservation Management System — Term Project (Part 1)
+# Otel Rezervasyon Yönetim Sistemi
 
-## 1. Project Information
-- **Topic:** Hotel Reservation Management
-- **Programming Language:** Python 3
-- **RDBMS:** SQLite (`sqlite3` standard connector)
+Bu projeyi üniversitedeki dönem ödevimiz kapsamında geliştirdik. Amacımız, bir otelde gerçekleştirilen temel işlemleri tek bir uygulama üzerinden yönetebilmeyi sağlamaktı.
 
-## 2. Purpose and Main Operations
-This application manages hotel room reservations, guest records, room categories, and payment transactions using a relational SQLite database.
+Python ve SQLite kullanarak geliştirdiğimiz bu uygulama sayesinde misafir bilgilerini görüntüleyebilir, oda durumlarını kontrol edebilir, rezervasyon oluşturabilir ve ödeme kayıtlarını takip edebilirsiniz.
 
-**Main Operations:**
-1. **View Data (`SELECT` & `JOIN`):** List rooms with their categories/prices, list guests, and list reservations with payment totals.
-2. **Parameterized Search (`SELECT ... WHERE`):** Search reservations by guest name and find available rooms for a given date range and guest count.
-3. **Data Modification (`INSERT`, `UPDATE`, `DELETE`):**
-   - Add new guests (`INSERT`)
-   - Create reservations and record payments (`INSERT`)
-   - Update or cancel reservation statuses (`UPDATE`)
-   - Delete guest records (`DELETE` — enforces `FOREIGN KEY` restrictions)
-4. **Error Handling & Resource Cleanup:** Handles `sqlite3.Error` exceptions with transaction rollback and safely closes the database connection on exit.
+Uygulama terminal üzerinden çalışır ve işlemler menü aracılığıyla gerçekleştirilir.
 
-## 3. Database Tables (5 Related Tables)
-- **`Guests`** (`guest_id` PK) — Stores guest contact details.
-- **`RoomTypes`** (`room_type_id` PK) — Defines room categories, nightly rates, and max occupancy.
-- **`Rooms`** (`room_id` PK, `room_type_id` FK) — Physical hotel rooms and operational status (`Available` / `Maintenance`).
-- **`Reservations`** (`reservation_id` PK, `guest_id` FK, `room_id` FK) — Booking dates, guest count, total price, and status.
-- **`Payments`** (`payment_id` PK, `reservation_id` FK) — Payment records linked to reservations.
+## Projede Neler Yapılabilir?
 
-See [er_diagram.md](docs/er_diagram.md) for the schema diagram and [flowchart.md](docs/flowchart.md) for the program flowchart.
+Uygulamada bulunan temel işlemler şunlardır:
 
-## 4. Project Structure
+- **Odaları Görüntüleme:** Oteldeki odaları, oda tiplerini, fiyatlarını ve mevcut durumlarını görüntüleyebilirsiniz.
+- **Misafirleri Görüntüleme:** Sisteme kayıtlı misafirlerin bilgilerine ulaşabilirsiniz.
+- **Rezervasyonları Görüntüleme:** Mevcut rezervasyonları ve bunlara ait detayları inceleyebilirsiniz.
+- **Rezervasyon Arama:** Misafir adına göre rezervasyon araması yapabilirsiniz.
+- **Oda Müsaitliği Kontrolü:** Giriş ve çıkış tarihlerine, ayrıca kişi sayısına göre uygun odaları kontrol edebilirsiniz.
+- **Misafir Ekleme:** Yeni misafirleri sisteme kaydedebilirsiniz.
+- **Rezervasyon Oluşturma:** Misafir ve oda bilgilerini kullanarak yeni rezervasyon oluşturabilirsiniz.
+- **Rezervasyon Güncelleme:** Mevcut rezervasyonların durumunu değiştirebilirsiniz.
+- **Misafir Silme:** Gerekli koşullar sağlandığında misafir kayıtlarını silebilirsiniz.
+
+## Veritabanı Yapısı
+
+Verilerin saklanması için SQLite kullandık. SQLite tercih etmemizin nedeni, ayrıca bir veritabanı sunucusu kurmaya gerek kalmadan uygulamayla birlikte çalışabilmesidir.
+
+Veritabanımız beş temel tablodan oluşmaktadır:
+
+| Tablo | Açıklama |
+|---|---|
+| `Guests` | Misafirlerin ad, soyad ve iletişim bilgilerini tutar. |
+| `RoomTypes` | Oda türlerini, fiyatlarını ve kapasite bilgilerini tutar. |
+| `Rooms` | Oda numarası, kat ve oda durumlarını saklar. |
+| `Reservations` | Rezervasyon tarihlerini ve misafir bilgilerini tutar. |
+| `Payments` | Rezervasyonlara ait ödeme bilgilerini saklar. |
+
+Bu tablolar arasında birincil anahtar (Primary Key) ve yabancı anahtar (Foreign Key) ilişkileri kullanılmıştır.
+
+Veritabanı yapısını daha iyi incelemek isteyenler `docs` klasöründeki ER diyagramına göz atabilir.
+
+## Proje Dosyaları
+
 ```text
-hotel sql/
+hotel-management-system/
+│
 ├── database/
-│   ├── init_db.py      # Database connection & automatic setup
-│   ├── schema.sql      # Table creation script (DDL)
-│   ├── seed.sql        # Sample data script (DML)
-│   └── hotel.db        # SQLite database file (created automatically on first run)
+│   ├── init_db.py
+│   ├── schema.sql
+│   ├── seed.sql
+│   └── hotel.db
+│
 ├── docs/
-│   ├── er_diagram.md   # Schema diagram (PK & FK relationships)
-│   └── flowchart.md    # Application execution flowchart
-├── main.py             # Console application entry point
-└── README.md           # Project overview and instructions
+│   ├── er_diagram.md
+│   └── flowchart.md
+│
+├── main.py
+├── ER Diagram.png
+└── README.md
 ```
 
-## 5. How to Run
-Requires **Python 3.9+** (uses Python's built-in `sqlite3` driver — no external package installation needed).
+## Nasıl Çalıştırılır?
 
-Run from the project folder:
+Projeyi çalıştırabilmek için bilgisayarınızda Python 3.9 veya üzeri bir sürümün yüklü olması yeterlidir.
+
+Terminal üzerinden aşağıdaki komutu çalıştırarak uygulamayı başlatabilirsiniz:
+
 ```bash
 python3 main.py
 ```
-On the first run, `database/hotel.db` is automatically created from `schema.sql` and populated with sample records from `seed.sql`...
+
+Uygulama ilk çalıştırıldığında gerekli veritabanı ve tablolar oluşturulur. Ayrıca örnek kayıtlar veritabanına eklenir.
+
+Kurulum tamamlandıktan sonra terminalde açılan menü üzerinden işlemlerinizi gerçekleştirebilirsiniz.
+
+## Kullanılan Teknolojiler
+
+- Python
+- SQL
