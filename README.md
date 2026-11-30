@@ -74,3 +74,10 @@ After the setup is complete, you can perform operations through the menu display
 
 - Python
 - SQL
+
+## Project Team
+
+This project was developed by:
+
+- 23121148 – Ramazan Efe TÜRKMEN
+- 23121123 – Hüseyin Yiğit YEŞİL
