@@ -49,4 +49,4 @@ Run from the project folder:
 ```bash
 python3 main.py
 ```
-On the first run, `database/hotel.db` is automatically created from `schema.sql` and populated with sample records from `seed.sql`.
+On the first run, `database/hotel.db` is automatically created from `schema.sql` and populated with sample records from `seed.sql`...
