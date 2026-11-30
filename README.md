@@ -1,44 +1,42 @@
-# Otel Rezervasyon Yönetim Sistemi
+# Hotel Reservation Management System
 
-Bu projeyi üniversitedeki dönem ödevimiz kapsamında geliştirdik. Amacımız, bir otelde gerçekleştirilen temel işlemleri tek bir uygulama üzerinden yönetebilmeyi sağlamaktı.
+This application, developed using Python and SQLite, you can view guest information, check room statuses, create reservations and keep track of payment records.
 
-Python ve SQLite kullanarak geliştirdiğimiz bu uygulama sayesinde misafir bilgilerini görüntüleyebilir, oda durumlarını kontrol edebilir, rezervasyon oluşturabilir ve ödeme kayıtlarını takip edebilirsiniz.
+The application runs through the terminal, and operations are performed using a menu.
 
-Uygulama terminal üzerinden çalışır ve işlemler menü aracılığıyla gerçekleştirilir.
+## What Can You Do With This Project?
 
-## Projede Neler Yapılabilir?
+The main operations available in the application are:
 
-Uygulamada bulunan temel işlemler şunlardır:
+- **View Rooms:** You can view the rooms in the hotel, room types, prices and their current statuses.
+- **View Guests:** You can access the information of guests registered in the system.
+- **View Reservations:** You can review existing reservations and their details.
+- **Search Reservations:** You can search for reservations by guest name.
+- **Check Room Availability:** You can check available rooms based on check-in and check-out dates, as well as the number of guests.
+- **Add Guests:** You can register new guests in the system.
+- **Create Reservations:** You can create new reservations using guest and room information.
+- **Update Reservations:** You can change the status of existing reservations.
+- **Delete Guests:** You can delete guest records when the required conditions are met.
 
-- **Odaları Görüntüleme:** Oteldeki odaları, oda tiplerini, fiyatlarını ve mevcut durumlarını görüntüleyebilirsiniz.
-- **Misafirleri Görüntüleme:** Sisteme kayıtlı misafirlerin bilgilerine ulaşabilirsiniz.
-- **Rezervasyonları Görüntüleme:** Mevcut rezervasyonları ve bunlara ait detayları inceleyebilirsiniz.
-- **Rezervasyon Arama:** Misafir adına göre rezervasyon araması yapabilirsiniz.
-- **Oda Müsaitliği Kontrolü:** Giriş ve çıkış tarihlerine, ayrıca kişi sayısına göre uygun odaları kontrol edebilirsiniz.
-- **Misafir Ekleme:** Yeni misafirleri sisteme kaydedebilirsiniz.
-- **Rezervasyon Oluşturma:** Misafir ve oda bilgilerini kullanarak yeni rezervasyon oluşturabilirsiniz.
-- **Rezervasyon Güncelleme:** Mevcut rezervasyonların durumunu değiştirebilirsiniz.
-- **Misafir Silme:** Gerekli koşullar sağlandığında misafir kayıtlarını silebilirsiniz.
+## Database Structure
 
-## Veritabanı Yapısı
+We used SQLite to store the data. The reason we chose SQLite is that it can work together with the application without requiring a separate database server installation.
 
-Verilerin saklanması için SQLite kullandık. SQLite tercih etmemizin nedeni, ayrıca bir veritabanı sunucusu kurmaya gerek kalmadan uygulamayla birlikte çalışabilmesidir.
+Our database consists of five main tables:
 
-Veritabanımız beş temel tablodan oluşmaktadır:
-
-| Tablo | Açıklama |
+| Table | Description |
 |---|---|
-| `Guests` | Misafirlerin ad, soyad ve iletişim bilgilerini tutar. |
-| `RoomTypes` | Oda türlerini, fiyatlarını ve kapasite bilgilerini tutar. |
-| `Rooms` | Oda numarası, kat ve oda durumlarını saklar. |
-| `Reservations` | Rezervasyon tarihlerini ve misafir bilgilerini tutar. |
-| `Payments` | Rezervasyonlara ait ödeme bilgilerini saklar. |
+| `Guests` | Stores guests' names, surnames and contact information. |
+| `RoomTypes` | Stores room types, prices and capacity information. |
+| `Rooms` | Stores room numbers, floor information and room statuses. |
+| `Reservations` | Stores reservation dates and guest information. |
+| `Payments` | Stores payment information related to reservations. |
 
-Bu tablolar arasında birincil anahtar (Primary Key) ve yabancı anahtar (Foreign Key) ilişkileri kullanılmıştır.
+Primary Key and Foreign Key relationships are used between these tables.
 
-Veritabanı yapısını daha iyi incelemek isteyenler `docs` klasöründeki ER diyagramına göz atabilir.
+Those who want to examine the database structure in more detail can take a look at the ER diagram in the `docs` folder.
 
-## Proje Dosyaları
+## Project Structure
 
 ```text
 hotel-management-system/
@@ -58,21 +56,21 @@ hotel-management-system/
 └── README.md
 ```
 
-## Nasıl Çalıştırılır?
+## How to Run
 
-Projeyi çalıştırabilmek için bilgisayarınızda Python 3.9 veya üzeri bir sürümün yüklü olması yeterlidir.
+To run the project, having Python installed on your computer is sufficient.
 
-Terminal üzerinden aşağıdaki komutu çalıştırarak uygulamayı başlatabilirsiniz:
+You can start the application by running the following command in the terminal:
 
 ```bash
-python3 main.py
+python main.py
 ```
 
-Uygulama ilk çalıştırıldığında gerekli veritabanı ve tablolar oluşturulur. Ayrıca örnek kayıtlar veritabanına eklenir.
+When the application is run for the first time, the required database and tables are created. Sample records are also added to the database.
 
-Kurulum tamamlandıktan sonra terminalde açılan menü üzerinden işlemlerinizi gerçekleştirebilirsiniz.
+After the setup is complete, you can perform operations through the menu displayed in the terminal.
 
-## Kullanılan Teknolojiler
+## Technologies Used
 
 - Python
 - SQL
