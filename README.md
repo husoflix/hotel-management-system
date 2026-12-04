@@ -1,52 +1,83 @@
-# Hotel Reservation Management System — Term Project (Part 1)
+# Hotel Reservation Management System
 
-## 1. Project Information
-- **Topic:** Hotel Reservation Management
-- **Programming Language:** Python 3
-- **RDBMS:** SQLite (`sqlite3` standard connector)
+This application, developed using Python and SQLite, you can view guest information, check room statuses, create reservations and keep track of payment records.
 
-## 2. Purpose and Main Operations
-This application manages hotel room reservations, guest records, room categories, and payment transactions using a relational SQLite database.
+The application runs through the terminal, and operations are performed using a menu.
 
-**Main Operations:**
-1. **View Data (`SELECT` & `JOIN`):** List rooms with their categories/prices, list guests, and list reservations with payment totals.
-2. **Parameterized Search (`SELECT ... WHERE`):** Search reservations by guest name and find available rooms for a given date range and guest count.
-3. **Data Modification (`INSERT`, `UPDATE`, `DELETE`):**
-   - Add new guests (`INSERT`)
-   - Create reservations and record payments (`INSERT`)
-   - Update or cancel reservation statuses (`UPDATE`)
-   - Delete guest records (`DELETE` — enforces `FOREIGN KEY` restrictions)
-4. **Error Handling & Resource Cleanup:** Handles `sqlite3.Error` exceptions with transaction rollback and safely closes the database connection on exit.
+## What Can You Do With This Project?
 
-## 3. Database Tables (5 Related Tables)
-- **`Guests`** (`guest_id` PK) — Stores guest contact details.
-- **`RoomTypes`** (`room_type_id` PK) — Defines room categories, nightly rates, and max occupancy.
-- **`Rooms`** (`room_id` PK, `room_type_id` FK) — Physical hotel rooms and operational status (`Available` / `Maintenance`).
-- **`Reservations`** (`reservation_id` PK, `guest_id` FK, `room_id` FK) — Booking dates, guest count, total price, and status.
-- **`Payments`** (`payment_id` PK, `reservation_id` FK) — Payment records linked to reservations.
+The main operations available in the application are:
 
-See [er_diagram.md](docs/er_diagram.md) for the schema diagram and [flowchart.md](docs/flowchart.md) for the program flowchart.
+- **View Rooms:** You can view the rooms in the hotel, room types, prices and their current statuses.
+- **View Guests:** You can access the information of guests registered in the system.
+- **View Reservations:** You can review existing reservations and their details.
+- **Search Reservations:** You can search for reservations by guest name.
+- **Check Room Availability:** You can check available rooms based on check-in and check-out dates, as well as the number of guests.
+- **Add Guests:** You can register new guests in the system.
+- **Create Reservations:** You can create new reservations using guest and room information.
+- **Update Reservations:** You can change the status of existing reservations.
+- **Delete Guests:** You can delete guest records when the required conditions are met.
 
-## 4. Project Structure
+## Database Structure
+
+We used SQLite to store the data. The reason we chose SQLite is that it can work together with the application without requiring a separate database server installation.
+
+Our database consists of five main tables:
+
+| Table | Description |
+|---|---|
+| `Guests` | Stores guests' names, surnames and contact information. |
+| `RoomTypes` | Stores room types, prices and capacity information. |
+| `Rooms` | Stores room numbers, floor information and room statuses. |
+| `Reservations` | Stores reservation dates and guest information. |
+| `Payments` | Stores payment information related to reservations. |
+
+Primary Key and Foreign Key relationships are used between these tables.
+
+Those who want to examine the database structure in more detail can take a look at the ER diagram in the `docs` folder.
+
+## Project Structure
+
 ```text
-hotel sql/
+hotel-management-system/
+│
 ├── database/
-│   ├── init_db.py      # Database connection & automatic setup
-│   ├── schema.sql      # Table creation script (DDL)
-│   ├── seed.sql        # Sample data script (DML)
-│   └── hotel.db        # SQLite database file (created automatically on first run)
+│   ├── init_db.py
+│   ├── schema.sql
+│   ├── seed.sql
+│   └── hotel.db
+│
 ├── docs/
-│   ├── er_diagram.md   # Schema diagram (PK & FK relationships)
-│   └── flowchart.md    # Application execution flowchart
-├── main.py             # Console application entry point
-└── README.md           # Project overview and instructions
+│   ├── er_diagram.md
+│   └── flowchart.md
+│
+├── main.py
+├── ER Diagram.png
+└── README.md
 ```
 
-## 5. How to Run
-Requires **Python 3.9+** (uses Python's built-in `sqlite3` driver — no external package installation needed).
+## How to Run
 
-Run from the project folder:
+To run the project, having Python installed on your computer is sufficient.
+
+You can start the application by running the following command in the terminal:
+
 ```bash
-python3 main.py
+python main.py
 ```
-On the first run, `database/hotel.db` is automatically created from `schema.sql` and populated with sample records from `seed.sql`.
+
+When the application is run for the first time, the required database and tables are created. Sample records are also added to the database.
+
+After the setup is complete, you can perform operations through the menu displayed in the terminal.
+
+## Technologies Used
+
+- Python
+- SQL
+
+## Project Team
+
+This project was developed by:
+
+- 23121148 – Ramazan Efe TÜRKMEN
+- 23121123 – Hüseyin Yiğit YEŞİL
